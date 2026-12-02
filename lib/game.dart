@@ -6,14 +6,18 @@ import 'dart:async';
 
 import 'pipe.dart';
 
+import 'dbHelper.dart';
+
 class GameScreen extends StatefulWidget {
   final String difficulity;
   final String selectedSkin;
+  final String playerName;
 
   const GameScreen({
     super.key,
     required this.difficulity,
     required this.selectedSkin,
+    required this.playerName,
   });
 
   @override
@@ -35,6 +39,7 @@ class GameScreenState extends State<GameScreen> {
   double backgroundSpeed = 60;
   double groundOffset = 0;
   double groundSpeed = 150;
+  final DbHelper dbHelper = DbHelper();
 
   @override
   void initState() {
@@ -74,6 +79,7 @@ class GameScreenState extends State<GameScreen> {
       if (game.isGameOver) {
         stopwatch.stop();
         pipeSpawnTimer?.cancel();
+        dbHelper.updateHighScore(widget.playerName, widget.difficulity, game.score);
         gameT.cancel();
       }
     });

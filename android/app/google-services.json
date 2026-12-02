@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "460484810561",
+    "project_id": "flappy-disaster",
+    "storage_bucket": "flappy-disaster.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:460484810561:android:4163607898c2df4492b3c0",
+        "android_client_info": {
+          "package_name": "com.example.flappy_disaster"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD_dy26UVmrn9TWxoIv5ISKndnTLFh6PfU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'game.dart';
 
+import 'leaderboards.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -98,6 +100,7 @@ class HomeScreenState extends State<HomeScreen> {
                       builder: (context) => GameScreen(
                         difficulity: selectedDifficulity,
                         selectedSkin: selectedSkin,
+                        playerName: nameController.text.trim(),
                       ),
                     ),
                   );
@@ -349,7 +352,9 @@ class HomeScreenState extends State<HomeScreen> {
                   ),
                   SizedBox(width: 10),
                   ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => Leaderboard()));
+                    },
                     style: ElevatedButton.styleFrom(
                       fixedSize: Size(100, 80),
                       backgroundColor: const Color.fromARGB(255, 233, 168, 39),
