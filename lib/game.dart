@@ -39,12 +39,24 @@ class GameScreenState extends State<GameScreen> {
   double backgroundSpeed = 60;
   double groundOffset = 0;
   double groundSpeed = 150;
+  int highScore = 0;
   final DbHelper dbHelper = DbHelper();
+
+  Future<void> loadHighScore() async {
+    final result = await dbHelper.getHighScore(widget.playerName, widget.difficulity);
+
+    if(!mounted) return;
+
+    setState(() {
+      highScore = result;
+    });
+  }
 
   @override
   void initState() {
     // acts similar to before all
     super.initState();
+    loadHighScore();
     startGameTimer();
   }
 
@@ -77,9 +89,12 @@ class GameScreenState extends State<GameScreen> {
       });
 
       if (game.isGameOver) {
+        if(game.score > highScore){
+          highScore = game.score;
+        }
         stopwatch.stop();
         pipeSpawnTimer?.cancel();
-        dbHelper.updateHighScore(widget.playerName, widget.difficulity, game.score);
+        saveGameResults();
         gameT.cancel();
       }
     });
@@ -89,6 +104,11 @@ class GameScreenState extends State<GameScreen> {
     ) {
       game.spawnPipe(screenWidth, screenHeight, getGapsize());
     });
+  }
+
+  Future<void> saveGameResults() async {
+    await dbHelper.updateHighScore(widget.playerName, widget.difficulity, game.score);
+    await dbHelper.checkAchievements(widget.playerName, widget.difficulity, game.score);
   }
 
   void restartGame() {
@@ -308,7 +328,7 @@ class GameScreenState extends State<GameScreen> {
                       ),
                       SizedBox(height: 20),
                       Text(
-                        'Best:  ${game.score}',
+                        'Best:  ${highScore}',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,

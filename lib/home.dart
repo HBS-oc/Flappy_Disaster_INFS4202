@@ -4,6 +4,8 @@ import 'game.dart';
 
 import 'leaderboards.dart';
 
+import 'achievements.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -66,7 +68,10 @@ class HomeScreenState extends State<HomeScreen> {
                   items: [
                     DropdownMenuItem(
                       value: 'Easy',
-                      child: Text('Difficulity: Easy', style: TextStyle(fontFamily: 'Pix', fontSize: 13)),
+                      child: Text(
+                        'Difficulity: Easy',
+                        style: TextStyle(fontFamily: 'Pix', fontSize: 13),
+                      ),
                     ),
                     DropdownMenuItem(
                       value: 'Medium',
@@ -77,7 +82,10 @@ class HomeScreenState extends State<HomeScreen> {
                     ),
                     DropdownMenuItem(
                       value: 'Hard',
-                      child: Text('Difficulity: Hard', style: TextStyle(fontFamily: 'Pix', fontSize: 13)),
+                      child: Text(
+                        'Difficulity: Hard',
+                        style: TextStyle(fontFamily: 'Pix', fontSize: 13),
+                      ),
                     ),
                   ],
                   onChanged: (String? newValue) {
@@ -95,19 +103,27 @@ class HomeScreenState extends State<HomeScreen> {
                   backgroundColor: const Color.fromARGB(255, 225, 213, 171),
                 ),
                 onPressed: () {
+                  String playerName = nameController.text;
+                  if (playerName.isEmpty) {
+                    playerName = 'Guest';
+                  }
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
                       builder: (context) => GameScreen(
                         difficulity: selectedDifficulity,
                         selectedSkin: selectedSkin,
-                        playerName: nameController.text.trim(),
+                        playerName: playerName.trim(),
                       ),
                     ),
                   );
                 },
                 child: Text(
                   'Play',
-                  style: TextStyle(fontFamily: 'Pix', color: Colors.black, fontSize: 23),
+                  style: TextStyle(
+                    fontFamily: 'Pix',
+                    color: Colors.black,
+                    fontSize: 23,
+                  ),
                 ),
               ),
               SizedBox(height: 20),
@@ -337,29 +353,62 @@ class HomeScreenState extends State<HomeScreen> {
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.asset('assets/${selectedSkin}.png', width: 40, height: 30, fit: BoxFit.fill, filterQuality: FilterQuality.none,),
+                        Image.asset(
+                          'assets/${selectedSkin}.png',
+                          width: 40,
+                          height: 30,
+                          fit: BoxFit.fill,
+                          filterQuality: FilterQuality.none,
+                        ),
                       ],
                     ),
                   ),
                   SizedBox(width: 10),
                   ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (context) => Leaderboard()),
+                      );
+                    },
                     style: ElevatedButton.styleFrom(
                       fixedSize: Size(100, 80),
                       backgroundColor: const Color.fromARGB(255, 228, 207, 124),
                     ),
-                    child: Image.asset('assets/Achievements.png', width: 40, height: 40, fit: BoxFit.fill, filterQuality: FilterQuality.none,)
+                    child: Image.asset(
+                      'assets/Achievements.png',
+                      width: 40,
+                      height: 40,
+                      fit: BoxFit.fill,
+                      filterQuality: FilterQuality.none,
+                    ),
                   ),
                   SizedBox(width: 10),
                   ElevatedButton(
                     onPressed: () {
-                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => Leaderboard()));
+                      String playerName = nameController.text;
+
+                      if (playerName.isEmpty) {
+                        playerName = 'Guest';
+                      }
+
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              Achievements(playerName: playerName),
+                        ),
+                      );
                     },
                     style: ElevatedButton.styleFrom(
                       fixedSize: Size(100, 80),
                       backgroundColor: const Color.fromARGB(255, 233, 168, 39),
                     ),
-                    child: Image.asset('assets/Leaderboards.png', width: 50, height: 50, fit: BoxFit.fill, filterQuality: FilterQuality.none,)
+                    child: Image.asset(
+                      'assets/Leaderboards.png',
+                      width: 50,
+                      height: 50,
+                      fit: BoxFit.fill,
+                      filterQuality: FilterQuality.none,
+                    ),
                   ),
                 ],
               ),

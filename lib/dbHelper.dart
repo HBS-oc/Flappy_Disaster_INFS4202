@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/widgets.dart';
 
 class DbHelper {
   final FirebaseFirestore db = FirebaseFirestore.instance;
@@ -57,4 +58,69 @@ class DbHelper {
 
     return await db.collection('players').orderBy(field, descending: true).limit(10).get();
   }
+
+  Future<void> checkAchievements(
+    String name, String difficulty, int score) async {
+
+  final player = db.collection('players').doc(name);
+
+  final snapshot = await player.get();
+
+  List achievements = snapshot.get('achievements');
+
+  if (difficulty == 'Easy') {
+    if (score >= 1 && !achievements.contains('easy1')) {
+      achievements.add('easy1');
+    }
+    if (score >= 10 && !achievements.contains('easy10')) {
+      achievements.add('easy10');
+    }
+  } else if (difficulty == 'Medium') {
+    if (score >= 1 && !achievements.contains('medium1')) {
+      achievements.add('medium1');
+    }
+    if (score >= 10 && !achievements.contains('medium10')) {
+      achievements.add('medium10');
+    }
+  } else if (difficulty == 'Hard') {
+    if (score >= 10 && !achievements.contains('Golden')) {
+      achievements.add('Golden');
+    }
+  }
+
+  if (achievements.isNotEmpty) {
+    await player.update({
+      'achievements': achievements,
+    });
+  }
+}
+  Future<List> getAchievements(String name) async {
+    final player = db.collection('players').doc(name);
+    final snapshot = await player.get();
+
+    if (snapshot.exists) {
+      return snapshot.get('achievements');
+    } else {
+      return [];
+    }
+  }
+
+  Future<int> getHighScore(String name, String difficulty) async {
+  final player = db.collection('players').doc(name);
+  final snapshot = await player.get();
+
+  if (!snapshot.exists) {
+    return 0;
+  }
+
+  if (difficulty == 'Easy') {
+    return snapshot.get('easyHighScore');
+  } else if (difficulty == 'Medium') {
+    return snapshot.get('mediumHighScore');
+  } else if (difficulty == 'Hard') {
+    return snapshot.get('hardHighScore');
+  }
+
+  return 0;
+}
 }
