@@ -328,7 +328,7 @@ class GameScreenState extends State<GameScreen> {
                       ),
                       SizedBox(height: 20),
                       Text(
-                        'Best:  ${highScore}',
+                        'Best:  $highScore',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,

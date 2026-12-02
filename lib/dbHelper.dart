@@ -26,7 +26,6 @@ class DbHelper {
       'easyHighScore': 0,
       'mediumHighScore': 0,
       'hardHighScore': 0,
-      'unlockedSkins': ['Default'],
       'achievements': [],
       field: score,
       });
