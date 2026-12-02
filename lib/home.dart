@@ -366,8 +366,16 @@ class HomeScreenState extends State<HomeScreen> {
                   SizedBox(width: 10),
                   ElevatedButton(
                     onPressed: () {
+                      String playerName = nameController.text;
+
+                      if (playerName.isEmpty) {
+                        playerName = 'Guest';
+                      }
                       Navigator.of(context).push(
-                        MaterialPageRoute(builder: (context) => Leaderboard()),
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              Achievements(playerName: playerName),
+                        ),
                       );
                     },
                     style: ElevatedButton.styleFrom(
@@ -385,17 +393,8 @@ class HomeScreenState extends State<HomeScreen> {
                   SizedBox(width: 10),
                   ElevatedButton(
                     onPressed: () {
-                      String playerName = nameController.text;
-
-                      if (playerName.isEmpty) {
-                        playerName = 'Guest';
-                      }
-
                       Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              Achievements(playerName: playerName),
-                        ),
+                        MaterialPageRoute(builder: (context) => Leaderboard()),
                       );
                     },
                     style: ElevatedButton.styleFrom(

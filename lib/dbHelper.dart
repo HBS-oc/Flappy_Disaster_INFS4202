@@ -1,5 +1,4 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/widgets.dart';
 
 class DbHelper {
   final FirebaseFirestore db = FirebaseFirestore.instance;
@@ -27,7 +26,6 @@ class DbHelper {
       'easyHighScore': 0,
       'mediumHighScore': 0,
       'hardHighScore': 0,
-      'selectedSkin': 'Default',
       'unlockedSkins': ['Default'],
       'achievements': [],
       field: score,
