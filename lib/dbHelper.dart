@@ -41,18 +41,20 @@ class DbHelper {
 
   }
 
-  String formatDiff(String difficulty){
-    if (difficulty == 'Easy') {
-      return 'easyHighScore';
-    } else if (difficulty == 'Medium') {
-      return 'mediumHighScore';
-    } else if (difficulty == 'Hard') {
-      return 'hardHighScore';
-    }
-    return "";
-  }
-
-  Future<void> getLeaderboard(String difficulity) async {
+  Future<QuerySnapshot> getLeaderboard(String difficulty) async {
     
+    String field;
+
+    if (difficulty == 'Easy') {
+      field = 'easyHighScore';
+    } else if (difficulty == 'Medium') {
+      field = 'mediumHighScore';
+    } else if (difficulty == 'Hard') {
+      field = 'hardHighScore';
+    } else {
+      field = '';
+    }
+
+    return await db.collection('players').orderBy(field, descending: true).limit(10).get();
   }
 }
