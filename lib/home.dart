@@ -1,3 +1,4 @@
+import 'package:flappy_disaster/dbHelper.dart';
 import 'package:flutter/material.dart';
 
 import 'game.dart';
@@ -55,6 +56,11 @@ class HomeScreenState extends State<HomeScreen> {
                     border: OutlineInputBorder(),
                     labelStyle: TextStyle(fontFamily: 'Pix'),
                   ),
+                  onChanged: (value) {
+                    setState(() {
+                      selectedSkin = "Default";
+                    });
+                  },
                 ),
               ),
               SizedBox(height: 20),
@@ -103,7 +109,7 @@ class HomeScreenState extends State<HomeScreen> {
                   backgroundColor: const Color.fromARGB(255, 225, 213, 171),
                 ),
                 onPressed: () {
-                  String playerName = nameController.text;
+                  String playerName = nameController.text.trim();
                   if (playerName.isEmpty) {
                     playerName = 'Guest';
                   }
@@ -135,7 +141,19 @@ class HomeScreenState extends State<HomeScreen> {
                       fixedSize: Size(100, 80),
                       backgroundColor: const Color.fromARGB(255, 232, 224, 166),
                     ),
-                    onPressed: () {
+                    onPressed: () async {
+                      String playerName = nameController.text.trim();
+
+                      if (playerName.isEmpty) {
+                        playerName = "Guest";
+                      }
+
+                      List achievements = await DbHelper().getAchievements(
+                        playerName,
+                      );
+
+                      if (!context.mounted) return;
+
                       showModalBottomSheet(
                         context: context,
                         builder: (context) {
@@ -189,7 +207,9 @@ class HomeScreenState extends State<HomeScreen> {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Image.asset(
-                                            'assets/Red.png',
+                                            achievements.contains("easy1")
+                                                ? 'assets/Red.png'
+                                                : 'assets/lock.png',
                                             width: 80,
                                             height: 60,
                                             fit: BoxFit.fill,
@@ -206,10 +226,12 @@ class HomeScreenState extends State<HomeScreen> {
                                         ],
                                       ),
                                       onTap: () {
-                                        Navigator.pop(context);
-                                        setState(() {
-                                          selectedSkin = "Red";
-                                        });
+                                        if (achievements.contains('easy1')) {
+                                          Navigator.pop(context);
+                                          setState(() {
+                                            selectedSkin = "Red";
+                                          });
+                                        }
                                       },
                                     ),
                                   ),
@@ -219,7 +241,9 @@ class HomeScreenState extends State<HomeScreen> {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Image.asset(
-                                            'assets/Green.png',
+                                            achievements.contains('easy10')
+                                                ? 'assets/Green.png'
+                                                : 'assets/lock.png',
                                             width: 80,
                                             height: 60,
                                             fit: BoxFit.fill,
@@ -236,10 +260,12 @@ class HomeScreenState extends State<HomeScreen> {
                                         ],
                                       ),
                                       onTap: () {
-                                        Navigator.pop(context);
-                                        setState(() {
-                                          selectedSkin = "Green";
-                                        });
+                                        if (achievements.contains('easy10')) {
+                                          Navigator.pop(context);
+                                          setState(() {
+                                            selectedSkin = "Green";
+                                          });
+                                        }
                                       },
                                     ),
                                   ),
@@ -257,7 +283,9 @@ class HomeScreenState extends State<HomeScreen> {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Image.asset(
-                                            'assets/Orange.png',
+                                            achievements.contains('medium1')
+                                                ? 'assets/Orange.png'
+                                                : 'assets/lock.png',
                                             width: 80,
                                             height: 60,
                                             fit: BoxFit.fill,
@@ -274,10 +302,12 @@ class HomeScreenState extends State<HomeScreen> {
                                         ],
                                       ),
                                       onTap: () {
-                                        Navigator.pop(context);
-                                        setState(() {
-                                          selectedSkin = "Orange";
-                                        });
+                                        if (achievements.contains('medium1')) {
+                                          Navigator.pop(context);
+                                          setState(() {
+                                            selectedSkin = "Orange";
+                                          });
+                                        }
                                       },
                                     ),
                                   ),
@@ -287,7 +317,9 @@ class HomeScreenState extends State<HomeScreen> {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Image.asset(
-                                            'assets/Blue.png',
+                                            achievements.contains('medium10')
+                                                ? 'assets/Blue.png'
+                                                : 'assets/lock.png',
                                             width: 80,
                                             height: 60,
                                             fit: BoxFit.fill,
@@ -304,10 +336,12 @@ class HomeScreenState extends State<HomeScreen> {
                                         ],
                                       ),
                                       onTap: () {
-                                        Navigator.pop(context);
-                                        setState(() {
-                                          selectedSkin = "Blue";
-                                        });
+                                        if (achievements.contains('medium10')) {
+                                          Navigator.pop(context);
+                                          setState(() {
+                                            selectedSkin = "Blue";
+                                          });
+                                        }
                                       },
                                     ),
                                   ),
@@ -317,7 +351,9 @@ class HomeScreenState extends State<HomeScreen> {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Image.asset(
-                                            'assets/Gold.png',
+                                            achievements.contains("Golden")
+                                                ? 'assets/Gold.png'
+                                                : 'assets/lock.png',
                                             width: 80,
                                             height: 60,
                                             fit: BoxFit.fill,
@@ -334,10 +370,12 @@ class HomeScreenState extends State<HomeScreen> {
                                         ],
                                       ),
                                       onTap: () {
-                                        Navigator.pop(context);
-                                        setState(() {
-                                          selectedSkin = "Gold";
-                                        });
+                                        if (achievements.contains("Golden")) {
+                                          Navigator.pop(context);
+                                          setState(() {
+                                            selectedSkin = "Gold";
+                                          });
+                                        }
                                       },
                                     ),
                                   ),
@@ -366,7 +404,7 @@ class HomeScreenState extends State<HomeScreen> {
                   SizedBox(width: 10),
                   ElevatedButton(
                     onPressed: () {
-                      String playerName = nameController.text;
+                      String playerName = nameController.text.trim();
 
                       if (playerName.isEmpty) {
                         playerName = 'Guest';

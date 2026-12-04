@@ -107,6 +107,9 @@ class GameScreenState extends State<GameScreen> {
   }
 
   Future<void> saveGameResults() async {
+    if(widget.playerName == "Guest"){
+      return;
+    } 
     await dbHelper.updateHighScore(widget.playerName, widget.difficulity, game.score);
     await dbHelper.checkAchievements(widget.playerName, widget.difficulity, game.score);
   }
