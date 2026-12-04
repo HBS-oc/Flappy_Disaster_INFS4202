@@ -2,7 +2,7 @@
 
 ## Pre-install dependencies:
 
-Run the following command:
+Run the following commands in your console for the directory:
 
 ```bash
 flutter pub get firebase_core
