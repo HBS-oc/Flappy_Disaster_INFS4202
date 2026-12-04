@@ -1,6 +1,6 @@
 # flappy_disaster
 
-# 1. Add the following to pubsec.yaml:
+## 1. Add the following to pubsec.yaml:
 ```yaml
 flutter:
   uses-material-design: true
